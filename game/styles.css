@@ -1,0 +1,36 @@
+/* Banner of the Hollow Vale — page shell. The whole game, HUD included, is
+   drawn on one 1280x720 canvas so screenshots show exactly what players see. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #141a16;
+  background-image: radial-gradient(1100px 620px at 50% 38%, #243328 0%, #141a16 68%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+#shell {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+#board {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(214, 178, 106, 0.35);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
